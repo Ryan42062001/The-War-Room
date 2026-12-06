@@ -64,7 +64,13 @@ To install it locally:
 4. Select `extensions/espn-companion` from this repository.
 5. Refresh both ESPN and The War Room after installing a new version.
 
-The popup reports whether it is using ESPN's structured feed or the visible draft board fallback. **Copy diagnostics** creates a credential-free troubleshooting report. More detail is in [the companion guide](extensions/espn-companion/README.md).
+### Troubleshoot ESPN sync
+
+1. **Check the connection.** Open the ESPN draft room and The War Room in Chrome. Confirm both show as connected in the Companion popup, then press **Rescan ESPN** once the draft room finishes loading. After updating the extension, select **Reload** on its card in `chrome://extensions` and refresh both tabs.
+2. **Check the source.** In the popup's **Live capture** panel, **Structured page state** and **Network observation** show where the Companion has observed structured data. A **REST snapshot** can help recover picks. Structured Direct still needs live validation. If **Board fallback** is the only active source, open ESPN's **Board** or **Pick History**, then press **Rescan ESPN**. Fallback reads visible picks and uses the configured league size and draft slot to determine which picks are yours.
+3. **Check the counts.** Compare **Captured**, **Applied**, and **Unmatched** after the first few picks. If Captured stays ahead of Applied, refresh The War Room and press **Rescan ESPN** again. If a player is unmatched, verify the pick in ESPN and mark the player manually in The War Room. Use **Copy diagnostics** to collect the sync counts, source, missing pick numbers, and version details if the problem persists. Keep private draft and account details out of shared reports.
+
+See the [companion guide](extensions/espn-companion/README.md) for more detail.
 
 ## Running locally
 
